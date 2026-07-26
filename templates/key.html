@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block topnav %}
+  {% for m in modalities %}
+  <button class="tab" type="button" data-modality="{{ m.id }}" role="tab"
+          aria-selected="false">{{ m.label }}</button>
+  {% endfor %}
+  <a class="tab back" href="{{ home_url }}">← {{ t.back_to_circle }}</a>
+{% endblock %}
+
+{% block content %}
+<div class="key-layout" data-key-page>
+  <div class="key-main">
+    <h1 class="key-title">{{ key.pretty }} <span class="acc">{{ key.acc_label }}</span></h1>
+    {% if enh %}
+    <p class="key-enh">{{ '≙' }} <a href="{{ enh.url }}">{{ enh.pretty }}</a>
+       <span style="opacity:.6">(enarmónica)</span></p>
+    {% else %}
+    <p class="key-enh" style="visibility:hidden">·</p>
+    {% endif %}
+
+    <p class="key-modality">▸ <span data-current-label>{{ modalities[0].label }}</span></p>
+
+    <div class="viewer">
+      {% for m in modalities %}
+      <figure class="figure" data-figure="{{ m.id }}" {% if not loop.first %}hidden{% endif %}>
+        {% if images[m.id] %}
+          <img src="{{ images[m.id] }}" alt="{{ key.pretty }} — {{ m.label }}" loading="lazy">
+          <figcaption>{{ m.label }}</figcaption>
+        {% else %}
+          <div class="placeholder">
+            <div class="icon">♪</div>
+            <p>{{ t.image_missing }}</p>
+            <p><code>img/{{ key.slug }}/{{ m.file }}.png</code></p>
+          </div>
+        {% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="key-aside">
+    <div class="aside-label">{{ t.you_are_here }}</div>
+    <div class="mini-wrap">{{ mini_svg | safe }}</div>
+  </aside>
+</div>
+{% endblock %}

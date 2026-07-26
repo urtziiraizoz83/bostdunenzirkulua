@@ -1,1 +1,135 @@
-# bostdunenzirkulua
+# Teoría musical — círculo de quintas
+
+Sitio web estático sobre teoría de la música. La página principal es un
+**círculo de quintas** con las 30 tonalidades (15 mayores + 15 menores,
+contando las enarmónicas hasta 7 alteraciones). Al pinchar en una tonalidad
+vas a su página, donde puedes alternar entre:
+
+1. Diatónico
+2. Con dominantes secundarias
+3. Con sensibles y dominantes secundarias
+4. Acordes y recursos
+
+Idiomas: **euskera** (por defecto, en `/`) y **castellano** (en `/es/`).
+
+Las páginas se generan con **Python** (Jinja2) y se publican en **Netlify**
+desde **GitHub**. Tú solo subes las imágenes de Sibelius; el resto es automático.
+
+---
+
+## Cómo se monta (Python + GitHub + Netlify)
+
+Netlify no ejecuta Python como servidor: lo usa como **generador**. En cada
+push a GitHub, Netlify corre `python build.py`, que construye la carpeta
+`dist/`, y publica esa carpeta. Tú trabajas con las plantillas y las imágenes;
+Python arma las 62 páginas (30 tonalidades × 2 idiomas + 2 portadas).
+
+### 1. Subir a GitHub
+```bash
+git init
+git add .
+git commit -m "Sitio de teoría musical"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
+git push -u origin main
+```
+
+### 2. Conectar en Netlify
+1. En Netlify: **Add new site → Import an existing project → GitHub** y elige el repo.
+2. Netlify leerá `netlify.toml` y usará automáticamente:
+   - Build command: `python build.py`
+   - Publish directory: `dist`
+   - Python 3.12 (variable `PYTHON_VERSION`)
+3. **Deploy**. En cada `git push` posterior, el sitio se reconstruye solo.
+
+### Ver el sitio en tu ordenador (lo más sencillo)
+Un solo comando: reconstruye, sirve `dist/` y abre el navegador.
+```bash
+python serve.py
+```
+Cada vez que añadas una imagen o cambies un texto, para con Ctrl+C y vuelve a
+lanzar `python serve.py` (o simplemente recarga con Cmd+Shift+R si ya lo tienes
+abierto y solo has reconstruido).
+
+La primera vez, instala la dependencia:
+```bash
+pip install -r requirements.txt
+```
+
+**Con Go Live (opcional).** Ya viene preconfigurado en `.vscode/settings.json`
+para servir `dist/` como raíz. Ejecuta antes `python build.py` y pulsa Go Live.
+Importante: no uses el botón ▶ "Run" — el generador se lanza desde la terminal.
+
+---
+
+## Añadir tus imágenes de Sibelius
+
+Exporta desde Sibelius a **PNG o JPG** y colócalas en la carpeta de cada
+tonalidad, con estos nombres de archivo:
+
+| Modalidad | Nombre de archivo |
+|---|---|
+| Diatónico | `diatonico.png` |
+| Con dominantes secundarias | `dominantes-secundarias.png` |
+| Con sensibles y dominantes secundarias | `sensibles-dominantes.png` |
+| Acordes y recursos | `acordes.png` |
+
+Ejemplo para Do mayor:
+```
+img/do-mayor/diatonico.png
+img/do-mayor/dominantes-secundarias.png
+img/do-mayor/sensibles-dominantes.png
+img/do-mayor/acordes.png
+```
+
+Ya están creadas las **30 carpetas** (una por tonalidad). El nombre de cada
+carpeta está en `MAPA-TONALIDADES.md`. Se usan nombres como `fas-mayor` en vez
+de `FA#M` porque el símbolo `#` no es válido en direcciones web y porque
+`DOM`/`dom` chocarían en Windows/Mac (no distinguen mayúsculas). En la web se
+ve el nombre bonito (FA♯ M); la carpeta solo es la etiqueta interna.
+
+Si una imagen aún no existe, la página muestra un aviso «imagen no disponible»
+con la ruta exacta que le falta. No hay que tocar nada más: subes la imagen,
+haces push, y aparece.
+
+### Imágenes distintas por idioma (opcional)
+Si quisieras una versión distinta en euskera y castellano, crea una subcarpeta
+`eu/` o `es/` dentro de la tonalidad. Se usa esa si existe; si no, la común.
+```
+img/do-mayor/eu/diatonico.png   # solo para euskera
+img/do-mayor/diatonico.png      # común (respaldo)
+```
+
+---
+
+## Editar los textos (¡revisa el euskera!)
+
+Todos los textos de la interfaz están en **`data/i18n.py`**. Las cadenas en
+euskera son mi mejor traducción y están marcadas con `# REVISAR`: cámbialas a
+tu gusto, tú dominas el idioma. Tras editar, `python build.py` (o un push a
+GitHub) las aplica.
+
+---
+
+## Estructura del proyecto
+
+```
+build.py                 Generador (dibuja la rueda y crea las páginas)
+netlify.toml             Configuración de Netlify
+requirements.txt         Dependencias (Jinja2)
+data/
+  keys.py                Las 30 tonalidades y la geometría del círculo
+  i18n.py                Textos EUSK / CAST y modalidades
+templates/               Plantillas HTML (base, portada, tonalidad)
+static/css/style.css     Estilos
+static/js/main.js        Cambio de modalidad sin recargar
+img/<tonalidad>/         Aquí van tus PNG/JPG de Sibelius
+dist/                    Salida generada (Netlify la reconstruye)
+MAPA-TONALIDADES.md      Tabla nombre ↔ carpeta ↔ alteraciones
+```
+
+## Añadir contenido nuevo
+- **Cambiar colores/tipografías:** `static/css/style.css` (variables al inicio).
+- **Cambiar textos o traducciones:** `data/i18n.py`.
+- **Añadir más modalidades:** añade el id en `MODALITIES` y su archivo en
+  `MODALITY_FILE` (en `data/i18n.py`) y las etiquetas `nav_...` en cada idioma.

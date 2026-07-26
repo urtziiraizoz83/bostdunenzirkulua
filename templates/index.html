@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block topnav %}<span class="tab" style="pointer-events:none;color:var(--dim)">{{ t.circle_subtitle }}</span>{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div class="eyebrow">{{ t.site_title }}</div>
+  <h1>{{ t.circle_title }}</h1>
+  <p>{{ t.choose_key }}</p>
+</div>
+
+<div class="wheel-wrap">
+  {{ wheel_svg | safe }}
+  <div class="wheel-center">
+    <div class="kicker">30</div>
+    <div class="big">♯ ♭</div>
+    <div class="sub">{{ t.circle_subtitle }}</div>
+  </div>
+</div>
+
+<div class="legend">
+  <span class="maj">{{ t.ring_major }}</span>
+  <span class="min">{{ t.ring_minor }}</span>
+</div>
+{% endblock %}
