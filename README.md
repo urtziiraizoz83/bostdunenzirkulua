@@ -67,19 +67,33 @@ Importante: no uses el botón ▶ "Run" — el generador se lanza desde la termi
 Exporta desde Sibelius a **PNG o JPG** y colócalas en la carpeta de cada
 tonalidad, con estos nombres de archivo:
 
-| Modalidad | Nombre de archivo |
-|---|---|
-| Diatónico | `diatonico.png` |
-| Con dominantes secundarias | `dominantes-secundarias.png` |
-| Con sensibles y dominantes secundarias | `sensibles-dominantes.png` |
-| Acordes y recursos | `acordes.png` |
+| Pestaña | Nombre de archivo | Dónde |
+|---|---|---|
+| Diatónico | `diatonico.png` | en la carpeta de cada tono |
+| Con dominantes secundarias | `dominantes-secundarias.png` | en la carpeta de cada tono |
+| Con sensibles y dominantes secundarias | `sensibles-dominantes.png` | en la carpeta de cada tono |
+| Acordes y recursos | `acordes1.png`, `acordes2.png`, `acordes3.png`… | en la carpeta de cada tono |
+| Cifrados | `cifrados.png` | **una sola**, en `img/_comun/` |
+
+Dos casos especiales:
+
+- **Acordes y recursos** admite **varias imágenes**. Numéralas `acordes1.png`,
+  `acordes2.png`, `acordes3.png`… (hasta 20). En la web salen con flechas ‹ ›
+  y un contador «1/3, 2/3…» para pasar de una a otra. Si solo pones una, se ve
+  esa sin flechas.
+- **Cifrados** es **común a todas las tonalidades**: hay un único archivo en
+  `img/_comun/cifrados.png` que se muestra en todos los tonos. No hay que
+  repetirlo por carpeta.
 
 Ejemplo para Do mayor:
 ```
 img/do-mayor/diatonico.png
 img/do-mayor/dominantes-secundarias.png
 img/do-mayor/sensibles-dominantes.png
-img/do-mayor/acordes.png
+img/do-mayor/acordes1.png
+img/do-mayor/acordes2.png
+img/do-mayor/acordes3.png
+img/_comun/cifrados.png          ← compartido por todos los tonos
 ```
 
 Ya están creadas las **30 carpetas** (una por tonalidad). El nombre de cada

@@ -320,21 +320,47 @@ main {
   justify-content: center;
 }
 .figure { margin: 0; width: 100%; text-align: center; }
-.figure img {
+.figure[hidden] { display: none; }
+
+/* carrusel de imágenes (Acordes) y visor de imagen única */
+.carousel { width: 100%; }
+.frames { display: flex; justify-content: center; }
+.frame {
   max-width: 100%;
   height: auto;
   display: block;
   margin: 0 auto;
 }
-.figure figcaption {
-  font-family: var(--mono);
-  font-size: .72rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: #7a6a45;
+.frame[hidden] { display: none; }
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
   margin-top: 1rem;
 }
-.figure[hidden] { display: none; }
+.cbtn {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, .22);
+  background: #fff;
+  color: #222;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background .15s, border-color .15s;
+}
+.cbtn:hover { background: #f1efe9; border-color: rgba(0, 0, 0, .4); }
+.counter {
+  font-family: var(--mono);
+  font-size: .82rem;
+  color: #555;
+  min-width: 3ch;
+  text-align: center;
+}
 
 .placeholder {
   color: #8a7a55;

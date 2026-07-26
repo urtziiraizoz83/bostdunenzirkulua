@@ -24,14 +24,28 @@
     <div class="viewer">
       {% for m in modalities %}
       <figure class="figure" data-figure="{{ m.id }}" {% if not loop.first %}hidden{% endif %}>
-        {% if images[m.id] %}
-          <img src="{{ images[m.id] }}" alt="{{ key.pretty }} — {{ m.label }}" loading="lazy">
-          <figcaption>{{ m.label }}</figcaption>
+        {% set imgs = images[m.id] %}
+        {% if imgs %}
+          <div class="carousel" data-carousel>
+            <div class="frames">
+              {% for src in imgs %}
+              <img class="frame" src="{{ src }}" alt="{{ key.pretty }}"
+                   {% if not loop.first %}hidden{% endif %} loading="lazy">
+              {% endfor %}
+            </div>
+            {% if imgs|length > 1 %}
+            <div class="carousel-nav">
+              <button type="button" class="cbtn prev" aria-label="Anterior">&#8249;</button>
+              <span class="counter"><span class="cur">1</span>/{{ imgs|length }}</span>
+              <button type="button" class="cbtn next" aria-label="Siguiente">&#8250;</button>
+            </div>
+            {% endif %}
+          </div>
         {% else %}
           <div class="placeholder">
-            <div class="icon">♪</div>
+            <div class="icon">&#9834;</div>
             <p>{{ t.image_missing }}</p>
-            <p><code>img/{{ key.slug }}/{{ m.file }}.png</code></p>
+            <p><code>{{ hints[m.id] }}</code></p>
           </div>
         {% endif %}
       </figure>

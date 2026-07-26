@@ -25,6 +25,7 @@ MODALITIES = [
     "secondary_dominants",
     "leading_secondary",
     "chords",
+    "cifrados",
 ]
 
 # Nombre base del archivo de imagen para cada modalidad.
@@ -34,7 +35,16 @@ MODALITY_FILE = {
     "secondary_dominants": "dominantes-secundarias",
     "leading_secondary": "sensibles-dominantes",
     "chords": "acordes",
+    "cifrados": "cifrados",
 }
+
+# Modalidades con VARIAS imágenes en carrusel (acordes1, acordes2, ...).
+MULTI_MODALITIES = {"chords"}
+
+# Modalidades COMPARTIDAS por todas las tonalidades: un único archivo que vive
+# en img/<SHARED_DIR>/ (no una copia por tono).
+SHARED_MODALITIES = {"cifrados"}
+SHARED_DIR = "_comun"
 
 STRINGS = {
     "eu": {
@@ -48,6 +58,7 @@ STRINGS = {
         "nav_secondary_dominants": "Bigarren mailako dominanteekin",   # REVISAR
         "nav_leading_secondary": "Sentsibleekin eta bigarren mailako dominanteekin",  # REVISAR
         "nav_chords": "Akordeak eta baliabideak",    # REVISAR
+        "nav_cifrados": "Zifratuak",                 # REVISAR (cifrados)
         "back_to_circle": "Kinten zirkulua",
         "image_missing": "Irudia ez dago eskuragarri oraindik",
         "you_are_here": "Hemen zaude",               # REVISAR
@@ -64,6 +75,7 @@ STRINGS = {
         "nav_secondary_dominants": "Con dominantes secundarias",
         "nav_leading_secondary": "Con sensibles y dominantes secundarias",
         "nav_chords": "Acordes y recursos",
+        "nav_cifrados": "Cifrados",
         "back_to_circle": "Círculo de quintas",
         "image_missing": "Imagen no disponible todavía",
         "you_are_here": "Estás aquí",

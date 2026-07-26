@@ -59,6 +59,11 @@ def side_class(pos):
     return ""
 
 
+def _mode_label(label, ring):
+    """Añade el modo: 'DO' -> 'DO M' (mayor), 'la' -> 'la m' (menor)."""
+    return "{} {}".format(label, "M" if ring == "major" else "m")
+
+
 def build_wheel_svg(lang, current_slug=None):
     """Devuelve el SVG completo de la rueda para un idioma dado."""
     parts = ['<svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" '
@@ -92,14 +97,14 @@ def build_wheel_svg(lang, current_slug=None):
                 if ring == "major":
                     parts.append('<text class="{lc}" x="{x:.1f}" y="{y:.1f}">'
                                  '{lab}</text>'.format(lc=lab_cls, x=lx, y=ly - 5,
-                                                       lab=e["label"]))
+                                                       lab=_mode_label(e["label"], ring)))
                     parts.append('<text class="wacc" x="{x:.1f}" y="{y:.1f}">'
                                  '{a}</text>'.format(x=lx, y=ly + 10,
                                                      a=e["acc_label"]))
                 else:
                     parts.append('<text class="{lc}" x="{x:.1f}" y="{y:.1f}">'
                                  '{lab}</text>'.format(lc=lab_cls, x=lx, y=ly,
-                                                       lab=e["label"]))
+                                                       lab=_mode_label(e["label"], ring)))
                 parts.append('</a>')
             else:
                 # posición enarmónica: sector no enlazado + 2 etiquetas enlazadas
@@ -117,7 +122,7 @@ def build_wheel_svg(lang, current_slug=None):
                                  'r="{r}"/>'.format(x=lx, y=cy_, r=hit_r))
                     parts.append('<text class="{lc}{cur}" x="{x:.1f}" y="{y:.1f}">'
                                  '{lab}</text>'.format(lc=lab_cls, cur=cur,
-                                                       x=lx, y=cy_, lab=e["label"]))
+                                                       x=lx, y=cy_, lab=_mode_label(e["label"], ring)))
                     parts.append('</a>')
                 # divisoria entre las dos etiquetas
                 parts.append('<line class="enh-div" x1="{x0:.1f}" y1="{y:.1f}" '
@@ -130,27 +135,64 @@ def build_wheel_svg(lang, current_slug=None):
 
 # ---------- detección de imágenes ----------
 EXTS = ("png", "jpg", "jpeg", "PNG", "JPG", "JPEG")
+MAX_CAROUSEL = 20  # nº máximo de imágenes que se buscan para el carrusel
+
+
+def _first_existing(prefixes, fname):
+    """Devuelve la URL del primer archivo <fname>.<ext> que exista."""
+    for folder, prefix in prefixes:
+        for ext in EXTS:
+            fpath = os.path.join(folder, "{}.{}".format(fname, ext))
+            if os.path.isfile(fpath):
+                return "{}{}.{}".format(prefix, fname, ext)
+    return None
 
 
 def find_images(slug, lang):
+    """Devuelve {modalidad: [url, ...]} (lista, para admitir carrusel)."""
     base = os.path.join(IMG_SRC, slug)
+    per_key = [
+        (os.path.join(base, lang), "/img/{}/{}/".format(slug, lang)),
+        (base, "/img/{}/".format(slug)),
+    ]
+    shared_base = os.path.join(IMG_SRC, i18n.SHARED_DIR)
+    shared = [
+        (os.path.join(shared_base, lang),
+         "/img/{}/{}/".format(i18n.SHARED_DIR, lang)),
+        (shared_base, "/img/{}/".format(i18n.SHARED_DIR)),
+    ]
+
     result = {}
-    for mod_id, fname in i18n.MODALITY_FILE.items():
-        url = None
-        candidates = [
-            (os.path.join(base, lang), "/img/{}/{}/".format(slug, lang)),
-            (base, "/img/{}/".format(slug)),
-        ]
-        for folder, prefix in candidates:
-            for ext in EXTS:
-                fpath = os.path.join(folder, "{}.{}".format(fname, ext))
-                if os.path.isfile(fpath):
-                    url = "{}{}.{}".format(prefix, fname, ext)
-                    break
-            if url:
-                break
-        result[mod_id] = url
+    for mod_id in i18n.MODALITIES:
+        fname = i18n.MODALITY_FILE[mod_id]
+        if mod_id in i18n.SHARED_MODALITIES:
+            url = _first_existing(shared, fname)
+            result[mod_id] = [url] if url else []
+        elif mod_id in i18n.MULTI_MODALITIES:
+            urls = []
+            for n in range(1, MAX_CAROUSEL + 1):
+                u = _first_existing(per_key, "{}{}".format(fname, n))
+                if u:
+                    urls.append(u)
+            if not urls:  # respaldo: un único 'acordes' sin número
+                u = _first_existing(per_key, fname)
+                if u:
+                    urls.append(u)
+            result[mod_id] = urls
+        else:
+            url = _first_existing(per_key, fname)
+            result[mod_id] = [url] if url else []
     return result
+
+
+def placeholder_hint(mod_id, slug):
+    """Ruta de ejemplo que se muestra cuando falta la imagen."""
+    fname = i18n.MODALITY_FILE[mod_id]
+    if mod_id in i18n.SHARED_MODALITIES:
+        return "img/{}/{}.png".format(i18n.SHARED_DIR, fname)
+    if mod_id in i18n.MULTI_MODALITIES:
+        return "img/{}/{}1.png".format(slug, fname)
+    return "img/{}/{}.png".format(slug, fname)
 
 
 # ---------- renderizado ----------
@@ -213,6 +255,8 @@ def render_site():
                 lang_links=klinks,
                 key=k, enh=enh, modalities=modalities,
                 images=find_images(k["slug"], lang),
+                hints={m: placeholder_hint(m, k["slug"])
+                       for m in i18n.MODALITIES},
                 mini_svg=build_wheel_svg(lang, current_slug=k["slug"]),
             )
             out_dir = os.path.join(base_out, k["slug"])

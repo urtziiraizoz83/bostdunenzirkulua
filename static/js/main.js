@@ -39,5 +39,23 @@
     var valid = document.querySelector('[data-modality="' + initial + '"]');
     var first = document.querySelector("[data-modality]");
     activate(valid ? initial : (first ? first.getAttribute("data-modality") : ""));
+
+    // Carruseles (p. ej. Acordes: acordes1, acordes2, ...)
+    document.querySelectorAll("[data-carousel]").forEach(function (car) {
+      var frames = car.querySelectorAll(".frame");
+      if (frames.length < 2) return;
+      var cur = car.querySelector(".cur");
+      var i = 0;
+      function show(n) {
+        i = (n + frames.length) % frames.length;
+        frames.forEach(function (f, idx) { f.hidden = idx !== i; });
+        if (cur) cur.textContent = String(i + 1);
+      }
+      var prev = car.querySelector(".prev");
+      var next = car.querySelector(".next");
+      if (prev) prev.addEventListener("click", function () { show(i - 1); });
+      if (next) next.addEventListener("click", function () { show(i + 1); });
+      show(0);
+    });
   });
 })();
