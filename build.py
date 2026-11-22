@@ -134,7 +134,7 @@ def build_wheel_svg(lang, current_slug=None):
 
 
 # ---------- detección de imágenes ----------
-EXTS = ("png", "jpg", "jpeg", "PNG", "JPG", "JPEG")
+EXTS = ("webp", "png", "jpg", "jpeg", "WEBP", "PNG", "JPG", "JPEG")
 MAX_CAROUSEL = 20  # nº máximo de imágenes que se buscan para el carrusel
 
 
