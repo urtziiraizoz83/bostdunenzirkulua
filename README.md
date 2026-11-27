@@ -64,7 +64,7 @@ Importante: no uses el botón ▶ "Run" — el generador se lanza desde la termi
 
 ## Añadir tus imágenes de Sibelius
 
-Exporta desde Sibelius a **PNG o JPG** y colócalas en la carpeta de cada
+Exporta desde Sibelius a **PNG, JPG o WebP** y colócalas en la carpeta de cada
 tonalidad, con estos nombres de archivo:
 
 | Pestaña | Nombre de archivo | Dónde |
@@ -74,6 +74,13 @@ tonalidad, con estos nombres de archivo:
 | Con sensibles y dominantes secundarias | `sensibles-dominantes.png` | en la carpeta de cada tono |
 | Acordes y recursos | `acordes1.png`, `acordes2.png`, `acordes3.png`… | en la carpeta de cada tono |
 | Cifrados | `cifrados.png` | **una sola**, en `img/_comun/` |
+
+Formatos: se aceptan `.webp`, `.png`, `.jpg` y `.jpeg`. Las láminas
+diatónico, dominantes secundarias y sensibles secundarias de los 30 tonos
+vienen ya generadas en **WebP sin pérdida**: pesan unas 4 veces menos que en
+PNG y son idénticas píxel a píxel. Si en una carpeta hay a la vez
+`diatonico.webp` y `diatonico.png`, **se usa el `.webp`**. Para sustituir una
+lámina por tu versión de Sibelius, borra el `.webp` correspondiente.
 
 Dos casos especiales:
 
@@ -147,3 +154,17 @@ MAPA-TONALIDADES.md      Tabla nombre ↔ carpeta ↔ alteraciones
 - **Cambiar textos o traducciones:** `data/i18n.py`.
 - **Añadir más modalidades:** añade el id en `MODALITIES` y su archivo en
   `MODALITY_FILE` (en `data/i18n.py`) y las etiquetas `nav_...` en cada idioma.
+
+---
+
+## Acordes que suenan
+
+Cada lámina generada lleva al lado un `.json` con el mismo nombre
+(`diatonico.webp` → `diatonico.json`). Contiene la zona de cada acorde en la
+imagen y sus notas. En la web, al pulsar un acorde, el navegador lo sintetiza
+con Web Audio: no hay archivos de audio.
+
+- Si sustituyes una lámina por otra tuya (por ejemplo de Sibelius), **borra
+  también su `.json`**, porque las zonas ya no coincidirían.
+- En los ejemplos a dos pentagramas, pulsar en la clave de sol o en la de fa
+  hace sonar el acorde completo.

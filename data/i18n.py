@@ -49,20 +49,20 @@ SHARED_DIR = "_comun"
 STRINGS = {
     "eu": {
         "site_title": "Musika teoria",
-        "circle_title": "Bostdunen zirkulua",          # REVISAR
+        "circle_title": "Kinten zirkulua",          # REVISAR
         "circle_subtitle": "Aukeratu tonalitate bat",
         "choose_key": "Aukeratu tonalitate bat zirkuluan",
-        "ring_major": "Maiorrak",                    # REVISAR (mayores)
-        "ring_minor": "minorrak",                     # REVISAR (menores)
+        "ring_major": "Nagusiak",                    # REVISAR (mayores)
+        "ring_minor": "Txikiak",                     # REVISAR (menores)
         "nav_diatonic": "Diatonikoa",
-        "nav_secondary_dominants": "Dominante sekundarioekin",   # REVISAR
-        "nav_leading_secondary": "Sensible sekundarioekin",  # REVISAR
+        "nav_secondary_dominants": "Bigarren mailako dominanteekin",   # REVISAR
+        "nav_leading_secondary": "Sentsibleekin eta bigarren mailako dominanteekin",  # REVISAR
         "nav_chords": "Akordeak eta baliabideak",    # REVISAR
-        "nav_cifrados": "Kadentziak Zifratuak",                 # REVISAR (cifrados)
-        "back_to_circle": "Bostdunen zirkulua",
+        "nav_cifrados": "Zifratuak",                 # REVISAR (cifrados)
+        "back_to_circle": "Kinten zirkulua",
         "image_missing": "Irudia ez dago eskuragarri oraindik",
         "you_are_here": "Hemen zaude",               # REVISAR
-        "footer": "Musika teoria — Bostdunen zirkulua",
+        "footer": "Musika teoria — kinten zirkulua",
     },
     "es": {
         "site_title": "Teoría musical",
@@ -73,9 +73,9 @@ STRINGS = {
         "ring_minor": "menores",
         "nav_diatonic": "Diatónico",
         "nav_secondary_dominants": "Con dominantes secundarias",
-        "nav_leading_secondary": "Con sensibles secundarias",
+        "nav_leading_secondary": "Con sensibles y dominantes secundarias",
         "nav_chords": "Acordes y recursos",
-        "nav_cifrados": "Cadencias y cifrados",
+        "nav_cifrados": "Cifrados",
         "back_to_circle": "Círculo de quintas",
         "image_missing": "Imagen no disponible todavía",
         "you_are_here": "Estás aquí",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SOL♭ M · Bostdunen zirkulua</title>
+  <title>SOL♭ M · Kinten zirkulua</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,25 +11,25 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/">Musika teoria · <b>Bostdunen zirkulua</b></a>
+    <a class="brand" href="/">Musika teoria · <b>Kinten zirkulua</b></a>
     <nav class="top-nav">
   
   <button class="tab" type="button" data-modality="diatonic" role="tab"
           aria-selected="false">Diatonikoa</button>
   
   <button class="tab" type="button" data-modality="secondary_dominants" role="tab"
-          aria-selected="false">Dominante sekundarioekin</button>
+          aria-selected="false">Bigarren mailako dominanteekin</button>
   
   <button class="tab" type="button" data-modality="leading_secondary" role="tab"
-          aria-selected="false">Sensible sekundarioekin</button>
+          aria-selected="false">Sentsibleekin eta bigarren mailako dominanteekin</button>
   
   <button class="tab" type="button" data-modality="chords" role="tab"
           aria-selected="false">Akordeak eta baliabideak</button>
   
   <button class="tab" type="button" data-modality="cifrados" role="tab"
-          aria-selected="false">Kadentziak Zifratuak</button>
+          aria-selected="false">Zifratuak</button>
   
-  <a class="tab back" href="/">← Bostdunen zirkulua</a>
+  <a class="tab back" href="/">← Kinten zirkulua</a>
 </nav>
     <div class="lang" aria-label="Idioma / Hizkuntza">
       
@@ -61,8 +61,11 @@
           <div class="carousel" data-carousel>
             <div class="frames">
               
-              <img class="frame" src="/img/solb-mayor/diatonico.webp" alt="SOL♭ M"
-                    loading="lazy">
+              <div class="frame" data-hot="/img/solb-mayor/diatonico.json"
+                   >
+                <img src="/img/solb-mayor/diatonico.webp" alt="SOL♭ M" loading="lazy">
+                <div class="hotspots"></div>
+              </div>
               
             </div>
             
@@ -76,8 +79,11 @@
           <div class="carousel" data-carousel>
             <div class="frames">
               
-              <img class="frame" src="/img/solb-mayor/dominantes-secundarias.webp" alt="SOL♭ M"
-                    loading="lazy">
+              <div class="frame" data-hot="/img/solb-mayor/dominantes-secundarias.json"
+                   >
+                <img src="/img/solb-mayor/dominantes-secundarias.webp" alt="SOL♭ M" loading="lazy">
+                <div class="hotspots"></div>
+              </div>
               
             </div>
             
@@ -91,8 +97,11 @@
           <div class="carousel" data-carousel>
             <div class="frames">
               
-              <img class="frame" src="/img/solb-mayor/sensibles-dominantes.webp" alt="SOL♭ M"
-                    loading="lazy">
+              <div class="frame" data-hot="/img/solb-mayor/sensibles-dominantes.json"
+                   >
+                <img src="/img/solb-mayor/sensibles-dominantes.webp" alt="SOL♭ M" loading="lazy">
+                <div class="hotspots"></div>
+              </div>
               
             </div>
             
@@ -106,8 +115,11 @@
           <div class="carousel" data-carousel>
             <div class="frames">
               
-              <img class="frame" src="/img/solb-mayor/acordes.webp" alt="SOL♭ M"
-                    loading="lazy">
+              <div class="frame" data-hot="/img/solb-mayor/acordes.json"
+                   >
+                <img src="/img/solb-mayor/acordes.webp" alt="SOL♭ M" loading="lazy">
+                <div class="hotspots"></div>
+              </div>
               
             </div>
             
@@ -121,8 +133,11 @@
           <div class="carousel" data-carousel>
             <div class="frames">
               
-              <img class="frame" src="/img/_comun/cifrados.webp" alt="SOL♭ M"
-                    loading="lazy">
+              <div class="frame" data-hot="/img/_comun/cifrados.json"
+                   >
+                <img src="/img/_comun/cifrados.webp" alt="SOL♭ M" loading="lazy">
+                <div class="hotspots"></div>
+              </div>
               
             </div>
             
@@ -140,7 +155,7 @@
 </div>
 </main>
 
-  <footer>Musika teoria — Bostdunen zirkulua</footer>
+  <footer>Musika teoria — kinten zirkulua</footer>
 
   <script src="/static/js/main.js"></script>
 </body>

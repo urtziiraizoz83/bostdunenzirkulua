@@ -29,8 +29,11 @@
           <div class="carousel" data-carousel>
             <div class="frames">
               {% for src in imgs %}
-              <img class="frame" src="{{ src }}" alt="{{ key.pretty }}"
-                   {% if not loop.first %}hidden{% endif %} loading="lazy">
+              <div class="frame" data-hot="{{ src.rsplit('.', 1)[0] }}.json"
+                   {% if not loop.first %}hidden{% endif %}>
+                <img src="{{ src }}" alt="{{ key.pretty }}" loading="lazy">
+                <div class="hotspots"></div>
+              </div>
               {% endfor %}
             </div>
             {% if imgs|length > 1 %}
