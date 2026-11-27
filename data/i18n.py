@@ -46,6 +46,42 @@ MULTI_MODALITIES = {"chords"}
 SHARED_MODALITIES = {"cifrados"}
 SHARED_DIR = "_comun"
 
+STRINGS = {
+    "eu": {
+        "site_title": "Musika teoria",
+        "circle_title": "Bostdunen Zirkuloa",          # REVISAR
+        "circle_subtitle": "Aukeratu tonalitate bat",
+        "choose_key": "Aukeratu tonalitate bat zirkuluan",
+        "ring_major": "Maiorrak",                    # REVISAR (mayores)
+        "ring_minor": "Minorrak",                     # REVISAR (menores)
+        "nav_diatonic": "Diatonikoa",
+        "nav_secondary_dominants": "Dominante sekundarioekin",   # REVISAR
+        "nav_leading_secondary": "Sensible sekundarioekin",  # REVISAR
+        "nav_chords": "Akorde eta baliabideak",    # REVISAR
+        "nav_cifrados": "Kadentziak eta zifratuak",                 # REVISAR (cifrados)
+        "back_to_circle": "Bostdunen zirkulua",
+        "image_missing": "Irudia ez dago eskuragarri oraindik",
+        "you_are_here": "Hemen zaude",               # REVISAR
+        "footer": "Musika teoria — Bostdunen zirkulua",
+    },
+    "es": {
+        "site_title": "Teoría musical",
+        "circle_title": "Círculo de quintas",
+        "circle_subtitle": "Elige una tonalidad",
+        "choose_key": "Elige una tonalidad en el círculo",
+        "ring_major": "Mayores",
+        "ring_minor": "menores",
+        "nav_diatonic": "Diatónico",
+        "nav_secondary_dominants": "Con dominantes secundarias",
+        "nav_leading_secondary": "Con sensibles secundarias",
+        "nav_chords": "Acordes y recursos",
+        "nav_cifrados": "Cadencias y cifrados",
+        "back_to_circle": "Círculo de quintas",
+        "image_missing": "Imagen no disponible todavía",
+        "you_are_here": "Estás aquí",
+        "footer": "Teoría musical — círculo de quintas",
+    },
+}
 
 
 def nav_label(t, modality):
