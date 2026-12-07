@@ -442,3 +442,19 @@ a:focus-visible, button:focus-visible, .wedge-link:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ---------- secciones fijas bajo la lámina (acordes, cadencias, cifrados) ---------- */
+.extra {
+  max-width: var(--wrap);
+  margin: clamp(2rem, 5vw, 3.2rem) auto 0;
+}
+.extra-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 3.6vw, 2rem);
+  margin: 0 0 .8rem;
+  padding-bottom: .45rem;
+  border-bottom: 2px solid var(--line);
+  color: var(--text);
+}
+.viewer-wide { min-height: 0; }

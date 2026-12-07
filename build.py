@@ -185,6 +185,33 @@ def find_images(slug, lang):
     return result
 
 
+def find_sections(slug, lang, t):
+    """Secciones fijas bajo la lámina: acordes (por tono), cadencias y cifrados (comunes)."""
+    out = []
+    for sid, fname, shared in i18n.SECTIONS:
+        if shared:
+            base = os.path.join(IMG_SRC, i18n.SHARED_DIR)
+            prefixes = [(os.path.join(base, lang), "/img/{}/{}/".format(i18n.SHARED_DIR, lang)),
+                        (base, "/img/{}/".format(i18n.SHARED_DIR))]
+            hint = "img/{}/{}.webp".format(i18n.SHARED_DIR, fname)
+        else:
+            base = os.path.join(IMG_SRC, slug)
+            prefixes = [(os.path.join(base, lang), "/img/{}/{}/".format(slug, lang)),
+                        (base, "/img/{}/".format(slug))]
+            hint = "img/{}/{}.webp".format(slug, fname)
+        out.append({"id": sid, "title": t["sec_" + sid],
+                    "src": _first_existing(prefixes, fname), "hint": hint})
+    return out
+
+
+def hot_for(src):
+    """URL del .json de acordes pulsables junto a la imagen, si existe."""
+    if not src:
+        return ""
+    rel = os.path.splitext(src[len("/img/"):])[0] + ".json"
+    return "/img/" + rel if os.path.isfile(os.path.join(IMG_SRC, rel)) else ""
+
+
 def placeholder_hint(mod_id, slug):
     """Ruta de ejemplo que se muestra cuando falta la imagen."""
     fname = i18n.MODALITY_FILE[mod_id]
@@ -207,6 +234,7 @@ def render_site():
         loader=FileSystemLoader(os.path.join(ROOT, "templates")),
         autoescape=select_autoescape(["html"]),
     )
+    env.globals["hot_for"] = hot_for
     keys = all_keys()
     by_slug = {k["slug"]: k for k in keys}
 
@@ -255,6 +283,7 @@ def render_site():
                 lang_links=klinks,
                 key=k, enh=enh, modalities=modalities,
                 images=find_images(k["slug"], lang),
+                sections=find_sections(k["slug"], lang, t),
                 hints={m: placeholder_hint(m, k["slug"])
                        for m in i18n.MODALITIES},
                 mini_svg=build_wheel_svg(lang, current_slug=k["slug"]),

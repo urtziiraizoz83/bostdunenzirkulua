@@ -168,3 +168,18 @@ con Web Audio: no hay archivos de audio.
   también su `.json`**, porque las zonas ya no coincidirían.
 - En los ejemplos a dos pentagramas, pulsar en la clave de sol o en la de fa
   hace sonar el acorde completo.
+
+
+---
+
+## Estructura de cada página de tonalidad (versión actual)
+
+- **Tres pestañas:** Diatónico, Con dominantes secundarias y Con sensibles
+  secundarias (`diatonico`, `dominantes-secundarias`, `sensibles-dominantes`).
+- **Debajo, siempre visibles, tres secciones:**
+  - Acordes y recursos → `img/<tono>/acordes.webp`
+  - Cadencias → `img/_comun/cadencias.webp` (común a todos los tonos)
+  - Cifrados → `img/_comun/cifrados.webp` (común a todos los tonos)
+- Los títulos de las secciones están en `data/i18n.py` (`sec_chords`,
+  `sec_cadences`, `sec_figures`).
+- La pestaña elegida se mantiene al cambiar de tono.

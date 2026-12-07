@@ -22,7 +22,17 @@
     if (history.replaceState) {
       history.replaceState(null, "", "#" + modality);
     }
+    current = modality;
+    try { localStorage.setItem("modality", modality); } catch (e) {}
   }
+
+  var current = "";
+  // Al ir a otro tono (rueda, enarmónico, idioma) se conserva la pestaña elegida.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href^='/']") : null;
+    if (!a || !current) return;
+    a.setAttribute("href", a.getAttribute("href").split("#")[0] + "#" + current);
+  }, true);
 
   document.addEventListener("DOMContentLoaded", function () {
     // Solo actúa en las páginas de tonalidad (las que tienen figuras).
@@ -34,8 +44,11 @@
       });
     });
 
-    // Modalidad inicial: la del hash de la URL o la primera pestaña.
+    // Modalidad inicial: la del hash, la última usada o la primera pestaña.
     var initial = (location.hash || "").replace("#", "");
+    if (!document.querySelector('[data-modality="' + initial + '"]')) {
+      try { initial = localStorage.getItem("modality") || ""; } catch (e) { initial = ""; }
+    }
     var valid = document.querySelector('[data-modality="' + initial + '"]');
     var first = document.querySelector("[data-modality]");
     activate(valid ? initial : (first ? first.getAttribute("data-modality") : ""));

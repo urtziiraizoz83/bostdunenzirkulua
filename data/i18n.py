@@ -24,8 +24,6 @@ MODALITIES = [
     "diatonic",
     "secondary_dominants",
     "leading_secondary",
-    "chords",
-    "cifrados",
 ]
 
 # Nombre base del archivo de imagen para cada modalidad.
@@ -34,16 +32,22 @@ MODALITY_FILE = {
     "diatonic": "diatonico",
     "secondary_dominants": "dominantes-secundarias",
     "leading_secondary": "sensibles-dominantes",
-    "chords": "acordes",
-    "cifrados": "cifrados",
 }
 
+# Secciones fijas que aparecen debajo de la lámina de la pestaña elegida:
+# (id, archivo, compartida por todos los tonos)
+SECTIONS = [
+    ("chords", "acordes", False),     # img/<tono>/acordes.webp
+    ("cadences", "cadencias", True),  # img/_comun/cadencias.webp
+    ("figures", "cifrados", True),    # img/_comun/cifrados.webp
+]
+
 # Modalidades con VARIAS imágenes en carrusel (acordes1, acordes2, ...).
-MULTI_MODALITIES = {"chords"}
+MULTI_MODALITIES = set()
 
 # Modalidades COMPARTIDAS por todas las tonalidades: un único archivo que vive
 # en img/<SHARED_DIR>/ (no una copia por tono).
-SHARED_MODALITIES = {"cifrados"}
+SHARED_MODALITIES = set()
 SHARED_DIR = "_comun"
 
 STRINGS = {
@@ -63,6 +67,9 @@ STRINGS = {
         "image_missing": "Irudia ez dago eskuragarri oraindik",
         "you_are_here": "Hemen zaude",               # REVISAR
         "footer": "Musika teoria — Bostdunen zirkulua",
+        "sec_chords": "Akorde eta baliabideak",
+        "sec_cadences": "Kadentziak",
+        "sec_figures": "Zifratuak",
     },
     "es": {
         "site_title": "Teoría musical",
@@ -80,6 +87,9 @@ STRINGS = {
         "image_missing": "Imagen no disponible todavía",
         "you_are_here": "Estás aquí",
         "footer": "Teoría musical — círculo de quintas",
+        "sec_chords": "Acordes y recursos",
+        "sec_cadences": "Cadencias",
+        "sec_figures": "Cifrados",
     },
 }
 

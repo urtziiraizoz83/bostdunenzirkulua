@@ -29,7 +29,7 @@
           <div class="carousel" data-carousel>
             <div class="frames">
               {% for src in imgs %}
-              <div class="frame" data-hot="{{ src.rsplit('.', 1)[0] }}.json"
+              <div class="frame" {% if hot_for(src) %}data-hot="{{ hot_for(src) }}"{% endif %}
                    {% if not loop.first %}hidden{% endif %}>
                 <img src="{{ src }}" alt="{{ key.pretty }}" loading="lazy">
                 <div class="hotspots"></div>
@@ -61,4 +61,24 @@
     <div class="mini-wrap">{{ mini_svg | safe }}</div>
   </aside>
 </div>
+
+{% for sec in sections %}
+<section class="extra" id="{{ sec.id }}">
+  <h2 class="extra-title">{{ sec.title }}</h2>
+  <div class="viewer viewer-wide">
+    {% if sec.src %}
+    <div class="frame" {% if hot_for(sec.src) %}data-hot="{{ hot_for(sec.src) }}"{% endif %}>
+      <img src="{{ sec.src }}" alt="{{ sec.title }} — {{ key.pretty }}" loading="lazy">
+      <div class="hotspots"></div>
+    </div>
+    {% else %}
+    <div class="placeholder">
+      <div class="icon">&#9834;</div>
+      <p>{{ t.image_missing }}</p>
+      <p><code>{{ sec.hint }}</code></p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
 {% endblock %}
