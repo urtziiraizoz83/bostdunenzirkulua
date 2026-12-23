@@ -1,8 +1,0 @@
-# Netlify ejecuta esto en cada push a GitHub.
-# Instala requirements.txt automáticamente y luego corre el build.
-[build]
-  command = "python build.py"
-  publish = "dist"
-
-[build.environment]
-  PYTHON_VERSION = "3.12"

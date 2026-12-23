@@ -1,0 +1,12 @@
+# Salida generada (se reconstruye en cada despliegue)
+/dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema y copias
+.DS_Store
+*.zip

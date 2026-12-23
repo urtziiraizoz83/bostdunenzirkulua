@@ -315,8 +315,26 @@ def write_mapping(keys):
         f.write("\n".join(lines) + "\n")
 
 
+def apply_base_path():
+    """GitHub Pages publica en /<repositorio>/: antepone BASE_PATH a las rutas absolutas."""
+    import re
+    base = os.environ.get("BASE_PATH", "").rstrip("/")
+    if not base:
+        return
+    pat = re.compile(r'((?:href|src|data-hot)=")/(?!/)')
+    for folder, _, files in os.walk(DIST):
+        for fn in files:
+            if fn.endswith(".html"):
+                fp = os.path.join(folder, fn)
+                with open(fp, encoding="utf-8") as f:
+                    html = f.read()
+                with open(fp, "w", encoding="utf-8") as f:
+                    f.write(pat.sub(r"\1" + base + "/", html))
+
+
 if __name__ == "__main__":
     keys = render_site()
+    apply_base_path()
     write_mapping(keys)
     print("OK — {} tonalidades x {} idiomas generadas en dist/".format(
         len(keys), len(i18n.LANGS)))
