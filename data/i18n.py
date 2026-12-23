@@ -24,6 +24,8 @@ MODALITIES = [
     "diatonic",
     "secondary_dominants",
     "leading_secondary",
+    "cadences",      # común a todos los tonos (pestaña de otro color)
+    "figures",       # común a todos los tonos (pestaña de otro color)
 ]
 
 # Nombre base del archivo de imagen para cada modalidad.
@@ -32,14 +34,15 @@ MODALITY_FILE = {
     "diatonic": "diatonico",
     "secondary_dominants": "dominantes-secundarias",
     "leading_secondary": "sensibles-dominantes",
+    "cadences": "cadencias",
+    "figures": "cifrados",
 }
 
 # Secciones fijas que aparecen debajo de la lámina de la pestaña elegida:
 # (id, archivo, compartida por todos los tonos)
 SECTIONS = [
-    ("chords", "acordes", False),     # img/<tono>/acordes.webp
-    ("cadences", "cadencias", True),  # img/_comun/cadencias.webp
-    ("figures", "cifrados", True),    # img/_comun/cifrados.webp
+    ("other_chords", "otros-acordes", False),  # img/<tono>/otros-acordes.webp
+    ("resources", "recursos", False),          # img/<tono>/recursos.webp
 ]
 
 # Modalidades con VARIAS imágenes en carrusel (acordes1, acordes2, ...).
@@ -47,7 +50,7 @@ MULTI_MODALITIES = set()
 
 # Modalidades COMPARTIDAS por todas las tonalidades: un único archivo que vive
 # en img/<SHARED_DIR>/ (no una copia por tono).
-SHARED_MODALITIES = set()
+SHARED_MODALITIES = {"cadences", "figures"}
 SHARED_DIR = "_comun"
 
 STRINGS = {
@@ -67,9 +70,10 @@ STRINGS = {
         "image_missing": "Irudia ez dago eskuragarri oraindik",
         "you_are_here": "Hemen zaude",               # REVISAR
         "footer": "Musika teoria — Bostdunen zirkulua",
-        "sec_chords": "Akorde eta baliabideak",
-        "sec_cadences": "Kadentziak",
-        "sec_figures": "Zifratuak",
+        "nav_cadences": "Kadentziak",
+        "nav_figures": "Zifratuak",
+        "sec_other_chords": "Beste akordeak",
+        "sec_resources": "Baliabideak",
     },
     "es": {
         "site_title": "Teoría musical",
@@ -87,9 +91,10 @@ STRINGS = {
         "image_missing": "Imagen no disponible todavía",
         "you_are_here": "Estás aquí",
         "footer": "Teoría musical — círculo de quintas",
-        "sec_chords": "Acordes y recursos",
-        "sec_cadences": "Cadencias",
-        "sec_figures": "Cifrados",
+        "nav_cadences": "Cadencias",
+        "nav_figures": "Cifrados",
+        "sec_other_chords": "Otros acordes",
+        "sec_resources": "Recursos",
     },
 }
 

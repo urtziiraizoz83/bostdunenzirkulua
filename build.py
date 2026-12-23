@@ -216,7 +216,7 @@ def placeholder_hint(mod_id, slug):
     """Ruta de ejemplo que se muestra cuando falta la imagen."""
     fname = i18n.MODALITY_FILE[mod_id]
     if mod_id in i18n.SHARED_MODALITIES:
-        return "img/{}/{}.png".format(i18n.SHARED_DIR, fname)
+        return "img/{}/{}.webp".format(i18n.SHARED_DIR, fname)
     if mod_id in i18n.MULTI_MODALITIES:
         return "img/{}/{}1.png".format(slug, fname)
     return "img/{}/{}.png".format(slug, fname)
@@ -264,7 +264,8 @@ def render_site():
 
         # --- páginas de tonalidad ---
         modalities = [{"id": m, "label": i18n.nav_label(t, m),
-                       "file": i18n.MODALITY_FILE[m]} for m in i18n.MODALITIES]
+                       "file": i18n.MODALITY_FILE[m],
+                       "shared": m in i18n.SHARED_MODALITIES} for m in i18n.MODALITIES]
 
         for k in keys:
             klinks = lang_links(lambda l, s=k["slug"]: i18n.key_url(l, s))

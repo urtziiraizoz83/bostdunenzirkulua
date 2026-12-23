@@ -2,8 +2,9 @@
 
 {% block topnav %}
   {% for m in modalities %}
-  <button class="tab" type="button" data-modality="{{ m.id }}" role="tab"
-          aria-selected="false">{{ m.label }}</button>
+  {% if m.shared and (loop.first or not loop.previtem.shared) %}<span class="tab-sep" aria-hidden="true"></span>{% endif %}
+  <button class="tab{% if m.shared %} tab-alt{% endif %}" type="button" data-modality="{{ m.id }}" role="tab"
+          aria-selected="false" {% if m.shared %}data-shared{% endif %}>{{ m.label }}</button>
   {% endfor %}
   <a class="tab back" href="{{ home_url }}">← {{ t.back_to_circle }}</a>
 {% endblock %}
@@ -63,7 +64,7 @@
 </div>
 
 {% for sec in sections %}
-<section class="extra" id="{{ sec.id }}">
+<section class="extra" id="{{ sec.id }}" data-extra>
   <h2 class="extra-title">{{ sec.title }}</h2>
   <div class="viewer viewer-wide">
     {% if sec.src %}

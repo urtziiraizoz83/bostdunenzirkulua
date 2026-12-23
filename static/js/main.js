@@ -19,6 +19,10 @@
       f.hidden = f.getAttribute("data-figure") !== modality;
     });
     if (label && activeLabel) label.textContent = activeLabel;
+    // Cadencias y cifrados son comunes a todos los tonos: sin secciones del tono debajo.
+    var tab = document.querySelector('[data-modality="' + modality + '"]');
+    var shared = tab && tab.hasAttribute("data-shared");
+    document.querySelectorAll("[data-extra]").forEach(function (s) { s.hidden = shared; });
     if (history.replaceState) {
       history.replaceState(null, "", "#" + modality);
     }
