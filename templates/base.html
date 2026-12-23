@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script data-goatcounter="https://bostdunenzirkulua.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ home_url }}">{{ t.site_title }} · <b>{{ t.circle_title }}</b></a>
+    <nav class="top-nav">{% block topnav %}{% endblock %}</nav>
+    <div class="lang" aria-label="Idioma / Hizkuntza">
+      {% for l in lang_links %}
+      <a href="{{ l.url }}" class="{{ 'is-current' if l.current else '' }}"
+         {% if l.current %}aria-current="true"{% endif %}>{{ l.label }}</a>
+      {% endfor %}
+    </div>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer>{{ t.footer }}</footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
